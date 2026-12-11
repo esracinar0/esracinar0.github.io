@@ -1,0 +1,55 @@
+---
+import type { Locale } from '../config/site';
+import { projectVisualLabels } from '../config/projects';
+import type { getLocalizedProject } from '../content/projects';
+import { messages } from '../i18n/messages';
+import { localizedHref } from '../i18n/routes';
+
+interface Props {
+  project: ReturnType<typeof getLocalizedProject>;
+  locale: Locale;
+  number?: number;
+  featured?: boolean;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, locale, number, featured = false, headingLevel: Heading = 'h3' } = Astro.props;
+const { statusLabel, technologies } = project;
+const cover = project.cardCover ?? project.cover;
+const illustrative = cover?.kind === 'illustration';
+const linkLabel = messages[locale].caseStudy;
+const caseStudyUrl = project.caseStudyEnabled
+  ? localizedHref({ key: 'project', slugs: project.slugs }, locale)
+  : undefined;
+const CoverElement = caseStudyUrl ? 'a' : 'div';
+const caseStudyLabel = `${linkLabel} · ${project.title}`;
+---
+
+<article class:list={['project', { 'project-featured': featured }]}>
+  {cover ? (
+    <figure>
+      <CoverElement
+        class:list={['project-cover project-cover-image', { 'project-cover-illustration': illustrative }]}
+        href={caseStudyUrl}
+        aria-label={caseStudyUrl ? caseStudyLabel : undefined}
+      >
+        <img src={cover.src.src} alt={cover.alt?.[locale] ?? ''} width={cover.src.width} height={cover.src.height} loading="lazy" decoding="async" />
+      </CoverElement>
+      {!illustrative && <figcaption class="project-visual-label">{projectVisualLabels[locale][cover.kind]}</figcaption>}
+    </figure>
+  ) : number !== undefined ? (
+    <figure class="project-cover" aria-hidden="true">
+      <span class="cover-number">{String(number).padStart(2, '0')}</span>
+    </figure>
+  ) : <div class="project-cover-placeholder" aria-hidden="true"></div>}
+  <div class="project-copy">
+    <p class="project-category">{project.categoryLabels.join(' · ')}</p>
+    <Heading>{caseStudyUrl ? <a class="project-title-link" href={caseStudyUrl}>{project.title}</a> : project.title}</Heading>
+    <p class="project-description">{project.summary}</p>
+    <ul class="project-facts">
+      <li>{statusLabel}{illustrative && ` · ${projectVisualLabels[locale].illustration}`}</li>
+      {technologies.map((technology) => <li>{technology}</li>)}
+    </ul>
+    {caseStudyUrl && <a class="text-link" href={caseStudyUrl} aria-label={caseStudyLabel}>{linkLabel} <span aria-hidden="true">↗</span></a>}
+  </div>
+</article>

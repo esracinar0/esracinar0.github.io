@@ -1,0 +1,74 @@
+---
+import type { Locale } from '../config/site';
+import { education, experience, skills } from '../content/profile';
+import { messages } from '../i18n/messages';
+import Certifications from './Certifications.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+const monthFormat = new Intl.DateTimeFormat(locale, {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+function formatDate(value: string) {
+  return value.length === 4 ? value : monthFormat.format(new Date(`${value}-01T00:00:00Z`));
+}
+---
+
+<div class="shell credentials">
+  <section class="experience-section" id={copy.sections.experience.id} tabindex="-1" aria-labelledby="heading-experience">
+    <h2 id="heading-experience">{copy.sections.experience.label}</h2>
+    <ol class="timeline">
+      {experience.map(({ role, organization, period, summary, details }) => (
+        <li class="timeline-entry">
+          <p class="profile-period"><time datetime={period.start}>{formatDate(period.start)}</time> – <time datetime={period.end}>{formatDate(period.end)}</time></p>
+          <h3>{role[locale]}</h3>
+          {organization && <p class="profile-context">{organization}</p>}
+          <p>{summary[locale]}</p>
+          {details.length > 0 && (
+            <ul class="timeline-details">
+              {details.map((detail) => <li>{detail[locale]}</li>)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="education-section" id={copy.sections.education.id} tabindex="-1" aria-labelledby="heading-education">
+    <h2 id="heading-education">{copy.sections.education.label}</h2>
+    <p class="profile-period"><time datetime={education.period.start}>{education.period.start}</time>–<time datetime={education.period.end}>{education.period.end.slice(0, 4)}</time></p>
+    <h3>{education.institution[locale]}</h3>
+    <p class="profile-context">{education.program[locale]}</p>
+    <p>{education.study[locale]}</p>
+    <p>{education.expectedGraduation[locale]} <time datetime={education.period.end}>{formatDate(education.period.end)}</time></p>
+    <p>{education.preparation[locale]}</p>
+    <div class="language-proficiency">
+      <h3>{education.languageHeading[locale]}</h3>
+      <dl>
+        {education.languages.map(({ name, level }) => (
+          <div><dt>{name[locale]}</dt><dd>{level[locale]}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <Certifications locale={locale} />
+  </section>
+
+  <section class="skills-section" aria-labelledby="heading-skills">
+    <h2 id="heading-skills">{copy.skillsHeading}</h2>
+    <dl>
+      {skills.map(({ title, items }) => (
+        <div>
+          <dt>{title[locale]}</dt>
+          <dd>{items.map((item) => typeof item === 'string' ? item : item[locale]).join(' · ')}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+</div>

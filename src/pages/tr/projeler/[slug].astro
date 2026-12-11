@@ -1,0 +1,12 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import ProjectCaseStudy from '../../../components/ProjectCaseStudy.astro';
+import { getProjectCaseStudyPaths } from '../../../content/projects';
+
+export const getStaticPaths = () => getProjectCaseStudyPaths('tr');
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project } = Astro.props;
+---
+
+<ProjectCaseStudy locale="tr" project={project} />

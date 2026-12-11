@@ -1,0 +1,28 @@
+---
+import { locales, type Locale } from '../config/site';
+import { messages } from '../i18n/messages';
+import { localizedHref, type PageRoute } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  route: PageRoute;
+}
+
+const { locale, route } = Astro.props;
+const copy = messages[locale];
+---
+
+<nav class="language-switcher" aria-label={copy.languageNavigation}>
+  <ul class="flex items-center gap-1">
+    {locales.map((target) => (
+      <li>
+        <a
+          href={localizedHref(route, target)}
+          hreflang={target}
+          aria-label={copy.languageNames[target]}
+          aria-current={target === locale ? 'page' : undefined}
+        >{target.toUpperCase()}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

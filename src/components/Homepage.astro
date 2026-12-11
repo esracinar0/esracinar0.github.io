@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile/esra-cinar.webp';
+import { site, type Locale } from '../config/site';
+import { getFeaturedProjects, getLocalizedProject } from '../content/projects';
+import { messages } from '../i18n/messages';
+import { localizedHref } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectPreview from './ProjectPreview.astro';
+import ProfessionalProfile from './ProfessionalProfile.astro';
+import SocialLinks from './SocialLinks.astro';
+import CvDownload from './CvDownload.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = messages[locale];
+const { sections } = copy;
+const featuredProjects = (await getFeaturedProjects()).map((project) => getLocalizedProject(project, locale));
+---
+
+<BaseLayout locale={locale} title={`${copy.role} · ${site.title[locale]}`} description={copy.introduction[0]}>
+  <section class="shell hero" id={sections.about.id} tabindex="-1" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">{copy.location}</p>
+      <h1 id="hero-title">{site.owner}</h1>
+      <p class="hero-role">{copy.role}</p>
+      <div class="hero-intro">
+        {copy.introduction.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="hero-actions">
+        <a class="button button-primary" href={`#${sections.projects.id}`}>{copy.explore} <span aria-hidden="true">↘</span></a>
+        <CvDownload locale={locale} />
+      </div>
+      <SocialLinks />
+    </div>
+
+    <figure class="portrait">
+      <Image
+        class="portrait-image"
+        src={portrait}
+        alt={copy.portraitAlt}
+        widths={[176, 256, 352, 512, 768]}
+        sizes="(width < 42rem) clamp(9rem, 40vw, 11rem), clamp(12rem, 28vw, 15.5rem)"
+        format="webp"
+        quality={92}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+  </section>
+
+  <section class="work" id={sections.projects.id} tabindex="-1" aria-labelledby="work-title">
+    <div class="shell">
+      <div class="section-heading">
+        <h2 id="work-title">{copy.selectedWork}</h2>
+      </div>
+
+      <div class="projects-grid">
+        {featuredProjects.map((project) => (
+          <ProjectPreview project={project} locale={locale} number={project.featuredOrder} featured={project.featuredOrder === 1} />
+        ))}
+      </div>
+      <a class="text-link mt-8" href={localizedHref({ key: 'projects' }, locale)}>{copy.projectListing.link} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <ProfessionalProfile locale={locale} />
+
+  <section class="contact-section" id={sections.contact.id} tabindex="-1" aria-labelledby="heading-contact">
+    <div class="shell contact-inner">
+      <h2 id="heading-contact">{copy.contact.heading}</h2>
+      <div>
+        <p>{copy.contact.description}</p>
+        <div class="contact-actions">
+          <a class="button button-primary contact-email" href={`mailto:${site.email}`} aria-label={`${copy.contact.emailLabel} · ${site.email}`}>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <span>{site.email}</span>
+          </a>
+          <CvDownload locale={locale} />
+        </div>
+        <SocialLinks />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

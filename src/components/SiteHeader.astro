@@ -1,0 +1,104 @@
+---
+import { site, type Locale } from '../config/site';
+import { messages, sections } from '../i18n/messages';
+import { localizedHref, type PageRoute } from '../i18n/routes';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  locale: Locale;
+  route: PageRoute;
+}
+
+const { locale, route } = Astro.props;
+const copy = messages[locale];
+const home = localizedHref({ key: 'home' }, locale);
+const sectionBase = route.key === 'home' ? '' : home;
+const navigation = sections.map((section) => ({
+  label: copy.sections[section].label,
+  href: section === 'projects' && route.key !== 'home'
+    ? localizedHref({ key: 'projects' }, locale)
+    : `${sectionBase}#${copy.sections[section].id}`,
+  current: section === 'projects' && route.key === 'projects' ? 'page' as const : undefined,
+}));
+---
+
+<a class="skip-link" href="#main-content">{copy.skip}</a>
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href={home}>{site.owner}</a>
+
+    <nav class="desktop-nav" aria-label={copy.navigation}>
+      {navigation.map(({ label, href, current }) => (
+        <a href={href} aria-current={current}>{label}</a>
+      ))}
+    </nav>
+
+    <div class="header-controls">
+      <LanguageSwitcher locale={locale} route={route} />
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label={copy.darkMode} hidden>
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+      <details class="mobile-menu">
+        <summary>
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span>{copy.menu}</span>
+        </summary>
+        <nav aria-label={copy.navigation}>
+          {navigation.map(({ label, href, current }) => (
+            <a href={href} aria-current={current}>{label}</a>
+          ))}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  if (toggle) {
+    const root = document.documentElement;
+    toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    toggle.hidden = false;
+
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = theme;
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      try {
+        localStorage.setItem('portfolio-theme', theme);
+      } catch {
+        // The theme still applies when storage is unavailable.
+      }
+    });
+  }
+
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      if (event.target instanceof HTMLAnchorElement) {
+        menu.open = false;
+        document.getElementById(event.target.hash.slice(1))?.focus({ preventScroll: true });
+      }
+    });
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+
+  const sectionLinks = document.querySelectorAll<HTMLAnchorElement>('.site-header a[href^="#"]');
+  function markCurrentSection() {
+    sectionLinks.forEach((link) => {
+      if (link.hash === window.location.hash) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  }
+  markCurrentSection();
+  window.addEventListener('hashchange', markCurrentSection);
+</script>

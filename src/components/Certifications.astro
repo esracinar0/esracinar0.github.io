@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../config/site';
+import { certifications } from '../content/certifications';
+import { messages } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { certificatesHeading, verifyCertificate, certificateValidUntil } = messages[locale];
+const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+---
+
+<section class="certificate-list" aria-labelledby="heading-certificates">
+  <h3 id="heading-certificates">{certificatesHeading}</h3>
+  <ul>
+    {certifications.map(({ id, title, issuer, platform, year, validUntil, description, credential, image }) => (
+      <li class="certificate-entry" id={id}>
+        <h4>{title}</h4>
+        <p class="certificate-meta">{issuer}{platform && ` · ${platform}`} · <time datetime={String(year)}>{year}</time>{validUntil && <> · {certificateValidUntil} <time datetime={validUntil}>{dateFormat.format(new Date(validUntil))}</time></>}</p>
+        <p>{description[locale]}</p>
+        {image && <Image src={image.source} alt={image.alt[locale]} />}
+        <a class="text-link" href={credential.url} rel="external noreferrer" aria-label={`${verifyCertificate} · ${title}`}>
+          {verifyCertificate} <span aria-hidden="true">↗</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

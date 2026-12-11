@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localizedHref } from '../i18n/routes';
+---
+
+<BaseLayout
+  locale="en"
+  route={{ key: 'notFound' }}
+  title="Page not found · Sayfa bulunamadı"
+  description="Find your way back to the portfolio in English or Turkish."
+>
+  <div class="shell recovery">
+    <p class="project-category">404</p>
+    <section id="english" aria-labelledby="not-found-title">
+      <h1 id="not-found-title">Page not found</h1>
+      <p>The page may have moved or the address may be incorrect.</p>
+      <nav aria-label="Recovery links in English">
+        <a class="text-link" href={localizedHref({ key: 'home' }, 'en')}>Home</a>
+        <a class="text-link" href={localizedHref({ key: 'projects' }, 'en')}>All projects</a>
+      </nav>
+    </section>
+    <section id="turkce" lang="tr" aria-labelledby="not-found-title-tr">
+      <h2 id="not-found-title-tr">Sayfa bulunamadı</h2>
+      <p>Sayfa taşınmış veya adres yanlış yazılmış olabilir.</p>
+      <nav aria-label="Türkçe gezinme bağlantıları">
+        <a class="text-link" href={localizedHref({ key: 'home' }, 'tr')}>Ana sayfa</a>
+        <a class="text-link" href={localizedHref({ key: 'projects' }, 'tr')}>Tüm projeler</a>
+      </nav>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .recovery { padding-block: clamp(2.5rem, 8vw, 6rem); }
+  .recovery h1 { font-size: clamp(2.65rem, 6vw, 5rem); margin-block: 0.4rem 0.85rem; }
+  .recovery h2 { font-size: clamp(1.75rem, 4vw, 2.65rem); margin-bottom: 0.6rem; }
+  .recovery p:not(.project-category) { color: var(--muted); }
+  .recovery section + section { margin-top: 2.25rem; }
+  .recovery nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
+</style>

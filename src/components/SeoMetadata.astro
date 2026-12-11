@@ -1,0 +1,95 @@
+---
+import type { ImageMetadata } from 'astro';
+import portrait from '../assets/profile/esra-cinar.webp';
+import { defaultLocale, locales, site, type Locale } from '../config/site';
+import { messages } from '../i18n/messages';
+import { localizedHref, type PageRoute } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  route: PageRoute;
+  title: string;
+  description: string;
+  socialImage?: { source: ImageMetadata; alt: string };
+}
+
+const { locale, route, title, description, socialImage } = Astro.props;
+const pageTitle = `${site.owner} | ${title}`;
+const image = socialImage ?? { source: portrait, alt: messages[locale].portraitAlt };
+const isErrorPage = route.key === 'notFound';
+const origin = isErrorPage ? undefined : Astro.site;
+const alternates = origin
+  ? locales.map((language) => ({
+    language,
+    href: new URL(localizedHref(route, language), origin).href,
+  }))
+  : [];
+const canonical = alternates.find(({ language }) => language === locale)?.href;
+const fallback = alternates.find(({ language }) => language === defaultLocale)?.href;
+const website = origin && new URL(localizedHref({ key: 'home' }, defaultLocale), origin).href;
+const imageUrl = origin && new URL(image.source.src, origin).href;
+const graph = canonical && website && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${website}#website`,
+      url: website,
+      name: site.owner,
+      inLanguage: locales,
+    },
+    {
+      '@type': 'Person',
+      '@id': `${website}#person`,
+      name: site.owner,
+      url: website,
+      sameAs: Object.values(site.profiles ?? {}),
+    },
+    {
+      '@type': route.key === 'home' ? 'ProfilePage' : route.key === 'projects' ? 'CollectionPage' : 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description,
+      inLanguage: locale,
+      isPartOf: { '@id': `${website}#website` },
+      ...(route.key === 'home' ? { mainEntity: { '@id': `${website}#person` } } : {}),
+    },
+  ],
+};
+const ogLocales: Record<Locale, string> = { en: 'en_US', tr: 'tr_TR' };
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{!canonical && <meta name="robots" content="noindex, nofollow" />}
+{canonical && <link rel="canonical" href={canonical} />}
+{alternates.map(({ language, href }) => <link rel="alternate" hreflang={language} href={href} />)}
+{fallback && <link rel="alternate" hreflang="x-default" href={fallback} />}
+{!isErrorPage && (
+  <>
+    <meta property="og:type" content={route.key === 'home' ? 'profile' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.owner} />
+    <meta property="og:locale" content={ogLocales[locale]} />
+    {locales.filter((language) => language !== locale).map((language) => (
+      <meta property="og:locale:alternate" content={ogLocales[language]} />
+    ))}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imageUrl && (
+      <>
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:width" content={String(image.source.width)} />
+        <meta property="og:image:height" content={String(image.source.height)} />
+        {image.alt && <meta property="og:image:alt" content={image.alt} />}
+        <meta name="twitter:card" content={image.source.width / image.source.height >= 1.8 ? 'summary_large_image' : 'summary'} />
+        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageUrl} />
+        {image.alt && <meta name="twitter:image:alt" content={image.alt} />}
+      </>
+    )}
+  </>
+)}
+{graph && <script type="application/ld+json" is:inline set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}

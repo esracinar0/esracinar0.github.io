@@ -1,0 +1,46 @@
+---
+import type { Locale } from '../config/site';
+import { messages } from '../i18n/messages';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const label = messages[locale].cv;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const documents = [
+  { language: 'en', label: 'English CV', filename: 'Esra_Cinar_CV_EN.pdf' },
+  { language: 'tr', label: 'Türkçe CV', filename: 'Esra_Cinar_CV_TR.pdf' },
+] as const;
+---
+
+<details class="cv-download" data-cv-download>
+  <summary class="button cv-trigger">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3" />
+    </svg>
+    {label}
+  </summary>
+  <ul class="cv-options">
+    {documents.map((document) => (
+      <li>
+        <a href={`${base}/cv/${document.filename}`} download={document.filename} hreflang={document.language} aria-label={`${document.label} (PDF) · ${label}`}>
+          <span lang={document.language}>{document.label}</span>
+          <span class="cv-format">PDF</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</details>
+
+<script>
+  for (const disclosure of document.querySelectorAll<HTMLDetailsElement>('[data-cv-download]')) {
+    disclosure.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !disclosure.open) return;
+      event.preventDefault();
+      disclosure.open = false;
+      disclosure.querySelector('summary')?.focus();
+    });
+  }
+</script>

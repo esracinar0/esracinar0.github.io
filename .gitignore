@@ -1,0 +1,54 @@
+# Local-only source material
+private_sources/
+
+# Superseded cover drafts kept locally
+/src/assets/projects/covers/
+
+# Dependencies and generated output
+/node_modules/
+/dist/
+/.astro/
+/coverage/
+/test-results/
+/playwright-report/
+
+# Environment and local credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.netrc
+.git-credentials
+.aws/
+.ssh/
+.secrets/
+secrets.local.*
+credentials.local.*
+credentials.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+/tmp/
+/.cache/
+
+# Local editor settings and OS-generated files
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
