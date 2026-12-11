@@ -24,17 +24,21 @@ const featuredProjects = (await getFeaturedProjects()).map((project) => getLocal
 <BaseLayout locale={locale} title={`${copy.role} · ${site.title[locale]}`} description={copy.introduction[0]}>
   <section class="shell hero" id={sections.about.id} tabindex="-1" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">{copy.location}</p>
-      <h1 id="hero-title">{site.owner}</h1>
-      <p class="hero-role">{copy.role}</p>
-      <div class="hero-intro">
-        {copy.introduction.map((paragraph) => <p>{paragraph}</p>)}
+      <div class="hero-identity">
+        <p class="eyebrow">{copy.location}</p>
+        <h1 id="hero-title">{site.owner}</h1>
+        <p class="hero-role">{copy.role}</p>
       </div>
-      <div class="hero-actions">
-        <a class="button button-primary" href={`#${sections.projects.id}`}>{copy.explore} <span aria-hidden="true">↘</span></a>
-        <CvDownload locale={locale} />
+      <div class="hero-summary">
+        <div class="hero-intro">
+          {copy.introduction.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="hero-actions">
+          <a class="button button-primary" href={`#${sections.projects.id}`}>{copy.explore} <span aria-hidden="true">↘</span></a>
+          <CvDownload locale={locale} />
+        </div>
+        <SocialLinks />
       </div>
-      <SocialLinks />
     </div>
 
     <figure class="portrait">
@@ -43,7 +47,7 @@ const featuredProjects = (await getFeaturedProjects()).map((project) => getLocal
         src={portrait}
         alt={copy.portraitAlt}
         widths={[176, 256, 352, 512, 768]}
-        sizes="(width < 42rem) clamp(9rem, 40vw, 11rem), clamp(12rem, 28vw, 15.5rem)"
+        sizes="(width >= 1024px) clamp(17.5rem, 23vw, 19.375rem), (width < 48rem) clamp(95px, 28vw, 120px), clamp(12rem, 28vw, 15.5rem)"
         format="webp"
         quality={92}
         loading="eager"

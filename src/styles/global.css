@@ -434,6 +434,34 @@ a.project-cover-image:is(:hover, :focus-visible) img { opacity: 0.9; }
 .footer-inner .profile-links { margin-top: 0; font-size: 0.85rem; }
 .footer-inner .social-link svg { width: 1rem; height: 1rem; }
 
+@media (width >= 1024px) {
+  .shell {
+    --gutter: clamp(1.5rem, 2.2vw, 3rem);
+    width: min(100% - 2 * var(--gutter), 92rem);
+  }
+
+  .hero {
+    --portrait-width: clamp(17.5rem, 23vw, 19.375rem);
+    grid-template-columns: minmax(0, 55%) var(--portrait-width);
+    column-gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .hero h1 { font-size: clamp(3.36rem, 7.32vw, 6.84rem); }
+  .hero-role { font-size: clamp(1.2rem, 2.25vw, 1.5rem); }
+  .hero-intro { max-width: 54ch; font-size: clamp(1.0625rem, 1.58vw, 1.265rem); }
+
+  .hero-actions .button {
+    min-height: 3.1rem;
+    padding-inline: 1.15rem;
+    font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
+  }
+
+  .hero .social-link {
+    min-height: 3rem;
+    font-size: clamp(1rem, 1.2vw, 1.125rem);
+  }
+}
+
 @media (width < 66rem) {
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -480,20 +508,42 @@ a.project-cover-image:is(:hover, :focus-visible) img { opacity: 0.9; }
   .mobile-menu nav a { padding: 0.55rem 0.7rem; outline-offset: -2px; }
 }
 
+@media (width < 48rem) {
+  .hero {
+    --portrait-width: clamp(95px, 28vw, 120px);
+    grid-template-columns: minmax(0, 1fr) var(--portrait-width);
+    column-gap: clamp(0.75rem, 4vw, 1.5rem);
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .hero-copy { display: contents; }
+  .hero-identity { grid-area: 1 / 1; min-width: 0; }
+  .hero .portrait { grid-area: 1 / 2; }
+  .hero-summary { grid-area: 2 / 1 / 3 / -1; min-width: 0; }
+  .hero-intro { max-width: none; }
+}
+
+@media (width < 320px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero .portrait { grid-area: 2 / 1; margin-block-start: 1rem; }
+  .hero-summary { grid-area: 3 / 1; }
+}
+
 @media (width < 42rem) {
-  .hero, .project-featured, .projects-grid, .credentials, .contact-inner {
+  .project-featured, .projects-grid, .credentials, .contact-inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero {
-    --portrait-width: clamp(9rem, 40vw, 11rem);
-    gap: 1.5rem;
-  }
   .cv-options { position: static; margin-top: 0.35rem; }
   .project-cover { aspect-ratio: 16 / 8; }
 }
 
 @media (width < 23rem) {
+  .hero h1 { font-size: clamp(2.35rem, 11.5vw, 2.8rem); }
+
   .mobile-menu summary > span:last-child {
     position: absolute;
     width: 1px;

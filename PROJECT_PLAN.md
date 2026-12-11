@@ -14,22 +14,20 @@ Hedef, doğrulanmış içerik ve özgün proje görselleriyle İngilizce ve Tür
 | **5 — Proje görselleri ve vaka incelemeleri** | Dokuz projeyi ortak şablonda iki dilli işleme, hazırlanan görselleri değerlendirme ve onaylı proje çıktılarını optimize ederek ekleme | Faz 4, özgün proje çıktıları ve doğrulanmış ölçümler | Her iki dilde eşdeğer vaka sayfaları. Kullanılan görsellerin kökeni ve yayın izni teyitli. Sonuçlar kaynak ve kapsamla uyumlu. | Kullanılacak içerik ve varlıkların nihai incelemesi | Yerel önizlemede dokuz yeni temsili kapak iki dilde kullanılıyor. Üç onaylı özgün çıktı vaka sayfalarında yer alıyor. Proje sahibi görsel düzeni onayladı. Kapakların doğruluk, gizlilik ve yayın hakkı denetimi açık. |
 | **6 — İki dilli içerik incelemesi** | EN ve TR metinlerini tamamlama, eşdeğer rotaları ve dil geçişini inceleme | Faz 3–5 içerikleri ve Faz 1 rota temeli | Çeviriler doğru ve tutarlı, dil bağlantıları karşılık gelen sayfayı açıyor, katkılar ve proje durumları doğrulanmış | Anlam, rol veya proje durumuyla ilgili açık noktaların teyidi | 22 sayfa ve 11 EN/TR çiftinin bölüm yapısı, dil geçişi ve iç bağlantıları doğrulandı. |
 | **7 — SEO, performans ve kalite** | Metadata, canonical, hreflang, sitemap, `robots.txt`, yapılandırılmış veri, işlevsel kontroller, Lighthouse ölçümü ve yayın denetimleri | Faz 6, planlanan yayın URL’si ve taban yolu | Tarayıcıda duyarlı düzen, font görüntüleme, klavye erişimi, kontrast, temalar, filtreler, CV indirmeleri, bağlantılar ve görsel performansı kontrol edilir. Tip denetimi, üretim derlemesi ve ilgili otomatik testler geçer. Lighthouse ve gizlilik denetimi sonuçları kaydedilir | Nihai HTTPS adresi, taban yolu ve CV yayın kapsamı | Yayın öncesi denetim tamamlandı. 220 Chrome görünümü, 24 axe taraması ve yerel performans örnekleri kaydedildi. İçerik doğruluğu, yayın hakları ve dağıtım yapılandırması için sahip kararı gerekiyor. |
-| **8 — Yayınlama** | GitHub Actions ile GitHub Pages’e statik yayın ve canlı site testi | Faz 7, aşamaya alınmış dosya ve Git geçmişi gizlilik denetimleri | Canlı sayfalar HTTPS üzerinden açılır, rotalar ve varlık yolları çalışır | Herkese açık depo oluşturma, push ve yayın için açık onay | Başlamadı |
+| **8 — Yayınlama** | GitHub Actions ile GitHub Pages’e statik yayın ve canlı site testi | Faz 7, aşamaya alınmış dosya ve Git geçmişi gizlilik denetimleri | Canlı sayfalar HTTPS üzerinden açılır, rotalar ve varlık yolları çalışır | İlk yayın tamamlandı. Sonraki değişiklikler için proje sahibi onayı | GitHub Pages canlı. İngilizce ve Türkçe ana sayfalar erişilebilir. |
 | **9 — Google dizine ekleme ve profesyonel duyuru** | Search Console doğrulaması, sitemap gönderimi, dizine ekleme isteği ve profil/CV bağlantılarını güncelleme rehberi | Faz 8’de doğrulanmış canlı URL | Site sahipliği doğrulanır, sitemap gönderilir ve onaylı URL paylaşım için hazırdır. Dizine ekleme ve sıralama Google’ın kararına bağlıdır | Kullanıcı Search Console sahipliğini doğrular ve profesyonel profillerindeki güncellemeleri yönetir | Başlamadı |
 | **10 — Bakım rehberi** | Proje, CV, sertifika ve mesleki bilgi güncellemeleri ile yeniden yayınlama adımlarını belgeleme | Onaylı içerik yapısı ve doğrulanmış yayın akışı | Rehber yerel düzenleme, doğrulama, gizlilik kontrolü ve yeniden yayın adımlarını izlenebilir biçimde tarif eder | Gerekirse bakım sorumluluğu veya yayın akışı teyidi | Başlamadı |
 
 ## Yayın öncesi denetim kararı
 
-Üretim derlemesi, iki dilli rotalar ve manuel GitHub Pages iş akışı yerelde doğrulandı. İlk denetlenmiş Git kontrol noktası, uzak depo ve Pages ayarı bekliyor. Temsili kapaklarda doğrulanmamış sonuçlar, kişi tanımları ve üçüncü taraf görsel hakları yayın öncesi karara bağlanmalı. Bu görseller sosyal kart önizlemelerine alınmadı. Bulgular [PROGRESS.md](PROGRESS.md) dosyasında.
+İlk yerel Git kontrol noktası ve ilk GitHub Pages yayını tamamlandı. İngilizce ve Türkçe ana sayfalar canlıda erişilebilir. Kapaklardaki doğrulanmamış sonuçlar, kişi tanımları ve üçüncü taraf görsel hakları ayrı inceleme başlıklarıdır. Bu görseller sosyal kart önizlemelerine alınmadı. Bulgular [PROGRESS.md](PROGRESS.md) dosyasında.
 
 Proje sahibi mevcut tasarımı, dokuz kapağın sunumunu, proje gezinmesini, sertifikaları ve kişisel site içeriğini görsel olarak onayladı. Kapaklardaki ölçümlerin doğrulanması, kişi tanımlarının incelenmesi ve üçüncü taraf görsel hakları ayrı yayın kararlarıdır.
 
 ## Sonraki oturum
 
-1. Proje sahibinin denetim bulgularına ilişkin kararını al. Kapak iddialarını, kişi tanımlarını ve yayın haklarını onaylanan kapsamda çöz.
-2. Kapak kararları uygulandıktan sonra yayın varlıklarını, sosyal kart eşlemelerini ve performans ölçümlerini tekrar doğrula.
-3. Aşamaya alınacak dosyaları ve Git geçmişini denetle. Yetki verildiğinde ilk yerel Git kontrol noktasını oluştur.
-4. Açık sahip yetkisinden sonra uzak depoda GitHub Actions yayın kaynağını seç, manuel Pages iş akışını çalıştır ve canlı siteyi doğrula.
+1. Proje sahibi mobil ana bölüm düzenini ve 1024 px ve üzerindeki genişletilmiş masaüstü görünümünü görsel olarak onayladı. Onaylı sürüm GitHub’daki `main` dalına gönderilmek üzere hazırlandı.
+2. Proje sahibi Pages dağıtımını elle başlattıktan sonra güncellenen düzeni canlı sayfalarda doğrula.
 
 ## Faz 4 görev ayrımı
 

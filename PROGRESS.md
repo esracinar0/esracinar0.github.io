@@ -34,6 +34,32 @@ Kullanıcı normal WSL oturumunda proje dizininin başlangıçta boş ve yazıla
 - **Faz 5** — Dokuz iki dilli vaka, dokuz temsili kart kapağı ve izinli üç özgün vaka çıktısı uygulandı.
 - **Faz 6–7** — İki dilli statik inceleme ve yapılandırılabilir SEO tamamlandı. Yayın hedefi ve CV kapsamı onaylandı. Son tarayıcı kontrolleri ve yayın denetimi açık.
 
+## 11 Aralık 2026 — Duyarlı düzenin son görsel onayı
+
+- Proje sahibi mobil ana bölüm düzenini ve genişletilmiş masaüstü görünümünü onayladı. GitHub’a gönderim kapsamı mevcut duyarlı stil ve ana sayfa değişiklikleri ile proje belgelerinden oluşuyor. Pages dağıtımı proje sahibi tarafından elle başlatılacak.
+
+## 11 Aralık 2026 — Masaüstü görsel ölçek düzenlemesi
+
+- Proje sahibinin yeni masaüstü ölçeği talebi 1024 px ve üzerinde uygulandı. Gezinme ve içerik aynı genişletilmiş kapsayıcıyı kullanıyor. Ad yaklaşık %20, portre sınanan genişliklerde yaklaşık %13–25 büyüdü. Portre 3:4 oranında, açıklama sütunu 54 karakter birimiyle sınırlı. Unvan, açıklama ve ana bölüm bağlantıları ölçülü biçimde büyütüldü.
+- 1024, 1280, 1440 ve 1920 px genişliklerde iki dil ve iki temada 16 önce-sonra çifti alındı. 390, 768 ve 1023 px'de 12 ek çiftin üstbilgi ve ana bölüm pikselleri eşleşti. Chrome ölçümlerinde yatay taşma saptanmadı. Proje kartı sayısı ve ızgara sütun düzeni korundu.
+- 1920 px'de kapsayıcı 1216 → 1472 px, ad 91,20 → 109,44 px ve portre 248 × 330,66 → 310 × 413,33 px ölçüldü. Kapsayıcı yaklaşık %21 genişledi ve ekranın %76,7'sini kullandı.
+- `npm run check` 30 dosyada 0 hata, uyarı ve ipucu verdi. `npm run build` 22 normal rota ve özel 404 üretti. Portre, temsili kapaklar ve özgün proje görsellerinin SHA-256 değerleri eşleşti. Görsel onay bekleniyor.
+
+## 11 Aralık 2026 — Masaüstü ana bölüm karşılaştırması
+
+- Proje sahibi 768 px altındaki yeni mobil düzeni görsel olarak onayladı. Bu incelemede uygulama kaynakları değiştirilmedi.
+- İlk yayın commit’i `92597a31e194917062ef7c7c5d857b67231bf81d` ayrı dizinde derlendi. Başsız Chrome’da 768, 1024, 1280, 1440 ve 1920 px genişlikler, iki dil ve iki tema için aynı CSS genişliği, %100 yakınlaştırma ve DPR 1 kullanıldı. 20 ekran görüntüsü çiftinde başlık ve ana bölümün tam piksel satırları eşleşti. Kapsayıcı, portre, yazı ölçüleri, boşluklar ve düğmelerin tarayıcı ölçüleri de eşleşti.
+- 768 px altında 320, 360, 375, 390, 412, 430 ve 767 px genişliklerde iki dil ve iki tema için 28 konum kontrolü geçti. Onaydan önce alınmış üç mobil ekran görüntüsü tekrar alındı ve piksel düzeyinde eşleşti.
+- `npm run check` 30 dosyada 0 hata, uyarı ve ipucu verdi. `npm run build` 22 normal rota ve özel 404 üretti. Kullanıcının farkı gözlemlediği tarayıcı ayarları ölçülmedi. Karşılaştırma onayı bekleniyor.
+
+## 11 Aralık 2026 — İlk Pages yayını ve mobil ana bölüm
+
+- Proje sahibi ilk GitHub Pages yayınının tamamlandığını ve masaüstü tasarımını onayladığını bildirdi. Canlı İngilizce ve Türkçe ana sayfalar HTTPS üzerinden doğrulandı.
+- 768 px altında portre 95–120 px aralığında ad, konum ve unvanın sağ üstüne alındı. Açıklamalar ve bağlantılar alt sırada içerik genişliğini kullanıyor. 320 px altında portre kimlik bilgilerinin ardından, açıklamalardan önce yer alıyor. Var olan 3:4 çerçeve, portre dosyası, bağlantılar ve metinler korundu.
+- Chrome'da 320, 360, 375, 390, 412, 430, 768, 1280 ve 1440 px genişlikler iki dilde ve iki temada sınandı. Ek olarak 300 px'de dar ekran düzeni kontrol edildi. Toplam 40 görünümde yatay taşma saptanmadı. 12 masaüstü karşılaştırmasında ana bölüm ölçüleri önceki çıktıyla eşleşti. Proje, CV ve sosyal bağlantılar ile görünür klavye odağı doğrulandı.
+- 320 ve 390 px'de iki dil ve iki tema için portre yanıtı bekletildi. Sekiz ölçümün tamamında portre kutusu ve açıklamanın başlangıç konumu yükleme öncesi ile sonrası arasında aynı kaldı. 390 px İngilizce açık tema, 390 px Türkçe koyu tema ve 320 px Türkçe açık tema ekran görüntüleri yerel inceleme için alındı.
+- `npm run check` 30 dosyada 0 hata, uyarı ve ipucu verdi. `npm run build` 22 normal rota ve özel 404 üretti. Üretimde 78 proje kartı bağlantısı ve sekiz yerelleştirilmiş depo bağlantısı doğrulandı. Mobil değişiklik, proje sahibinin görsel onayı için yerel çalışma ağacında bekliyor.
+
 ## 11 Aralık 2026 — İlk yerel Git kontrol noktası hazırlığı
 
 - Proje sahibi mevcut Bordo tasarımı, dokuz kapağın temsili sunumunu, proje gezinmesini, sertifikaları ve kişisel içeriği onayladı. Kapaklardaki sayısal iddialar, kişi tanımları ve üçüncü taraf görsel hakları için bağımsız doğrulama veya ek yayın izni kaydedilmedi. Bu başlıklar genel yayından önce ayrı karar bekliyor.
